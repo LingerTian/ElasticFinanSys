@@ -1,8 +1,12 @@
-using Xunit;
-using Moq;
 using ElasticFinancial.Core.Models;
 using ElasticFinancial.Core.Services;
 using ElasticFinancial.Services;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Xunit;
 
 namespace ElasticFinancial.Core.Tests
 {
@@ -89,8 +93,8 @@ namespace ElasticFinancial.Core.Tests
 
             // Act & Assert
             // TODO: Trae需要实现SafeAccessor使这些测试通过
-            // var phone = request.Safe().Get(x => x.SourceAccount.AccountHolder.Contact.Phone, "default-phone");
-            // Assert.Equal("default-phone", phone);
+            var phone = request.Safe().Get(x => x.SourceAccount.AccountHolder.Contact.Phone, "default-phone");
+            Assert.Equal("default-phone", phone);
         }
 
         private TransactionRequest CreateValidRequest()
