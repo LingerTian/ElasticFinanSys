@@ -1,9 +1,11 @@
-﻿// SafeAccessor.cs - Trae需要实现这个类
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
 namespace ElasticFinancial.Core.Utilities
 {
-    /// <summary>
-    /// 挑战1：实现类型安全的深层属性访问，不使用 ?. 操作符
-    /// </summary>
     public class SafeAccessor<T>
     {
         private readonly T? _target;
@@ -13,20 +15,39 @@ namespace ElasticFinancial.Core.Utilities
             _target = target;
         }
 
-        // TODO: Trae需要实现以下方法
         public TU? Get<TU>(Func<T, TU> accessor)
         {
-            throw new NotImplementedException("Trae需要实现安全的属性访问逻辑");
+            if (_target == null)
+                return default;
+
+            try
+            {
+                return accessor(_target);
+            }
+            catch (NullReferenceException)
+            {
+                return default;
+            }
         }
 
         public TU Get<TU>(Func<T, TU> accessor, TU defaultValue)
         {
-            throw new NotImplementedException("Trae需要实现带默认值的属性访问逻辑");
+            return Get(accessor) ?? defaultValue;
         }
 
         public void Execute(Action<T> action)
         {
-            throw new NotImplementedException("Trae需要实现安全的方法执行逻辑");
+            if (_target != null)
+            {
+                try
+                {
+                    action(_target);
+                }
+                catch (NullReferenceException)
+                {
+                    // 忽略空引用异常
+                }
+            }
         }
     }
 
